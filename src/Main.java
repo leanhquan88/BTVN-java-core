@@ -1,15 +1,91 @@
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+    public static void tinhThue(){
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Moi ban nhap so thu nhap: ");
+        double thuNhap = scan.nextDouble();
+        double tongThue = 0;
+        if(thuNhap >0 && thuNhap <= 5){
+            System.out.println("Thue phai tra cho khi chiu thue 5%: " + (thuNhap*0.05));
+        }
+        else if(thuNhap > 5 && thuNhap <= 10){
+            tongThue = ((thuNhap - 5)*0.1) + (5 * 0.05);
+            System.out.println("Thue phai tra cho khi chiu thue 10%: " + tongThue);
+        }
+        else if(thuNhap >10 && thuNhap <= 18){
+            tongThue = ((thuNhap - 10)*0.15)+5*0.1+5*0.05;
+            System.out.println("Thue phai tra cho khi chiu thue 15%: " + tongThue);
+        }
+        else if(thuNhap >18 && thuNhap <= 32){
+            tongThue = ((thuNhap - 18)*0.2)+8*0.15+5*0.1+5*0.05;
+            System.out.println("Thue phai tra cho khi chiu thue 20%: " + tongThue);
+        }
+        else if(thuNhap >32 && thuNhap <= 52){
+            tongThue =((thuNhap - 32)*0.25)+14*0.2+8*0.15+5*0.1+5*0.05;
+            System.out.println("Thue phai tra cho khi chiu thue 25%: " + tongThue);
+        }
+        else if(thuNhap >52 && thuNhap <= 80){
+            tongThue = ((thuNhap - 52)*0.3)+20*0.25+14*0.2+8*0.15+5*0.1+5*0.05;
+            System.out.println("Thue phai tra cho khi chiu thue 30%: " + tongThue);
+        }
+        else if (thuNhap > 0){
+            tongThue = ((thuNhap-80)*0.35)+28*0.3+20*0.25+14*0.2+8*0.15+5*0.1+5*0.05;
+            System.out.println("Thue phai tra cho khi chiu thue 35%: " + tongThue);
+        }
+        else if (thuNhap <= 0){
+            System.out.println("Thu nhap phai lon hon 0");
+        }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+    }
+    public static void tinhTienDien(){
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Moi ban nhap so dien tieu thu: ");
+        double soDien = scan.nextDouble();
+        double tongTien = 0;
+        if (soDien < 0) {
+            System.out.println("So dien phai lon hon hoac bang 0");
+            return;
+        }
+
+        if (soDien >= 0 && soDien <= 50) {
+            tongTien = soDien * 1500;
+            System.out.println("Tien dien (muc 1.500d/kWh): " + tongTien);
+        }
+        else if (soDien > 50 && soDien <= 100) {
+            tongTien = (soDien - 50) * 2000 + 50 * 1500;
+            System.out.println("Tien dien (muc 2.000d/kWh): " + tongTien);
+        }
+        else if (soDien > 100 && soDien <= 200) {
+            tongTien = (soDien - 100) * 2500 + 50 * 2000 + 50 * 1500;
+            System.out.println("Tien dien (muc 2.500d/kWh): " + tongTien);
+        }
+        else if (soDien > 200 && soDien <= 300) {
+            tongTien = (soDien - 200) * 3000 + 100 * 2500 + 50 * 2000 + 50 * 1500;
+            System.out.println("Tien dien (muc 3.000d/kWh): " + tongTien);
+        }
+        else { // soDien > 300
+            tongTien = (soDien - 300) * 3500 + 100 * 3000 + 100 * 2500 + 50 * 2000 + 50 * 1500;
+            System.out.println("Tien dien (muc 3.500d/kWh): " + tongTien);
         }
     }
+    public static void daoChuoi(){
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Moi ban nhap chuoi: ");
+        String chuoi = scan.nextLine();
+        String ketQua = "";
+        for(int i = chuoi.length() - 1; i >=0; i--){
+            ketQua = ketQua + chuoi.charAt(i);
+        }
+        System.out.println("ket qua dao chuoi la: " + ketQua);
+
+    }
+    public static void main(String[] args) {
+//            tinhThue();
+//            tinhTienDien();
+            daoChuoi();
+            };
+
 }
