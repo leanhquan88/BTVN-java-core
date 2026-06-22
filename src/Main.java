@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -82,10 +83,39 @@ public class Main {
         System.out.println("ket qua dao chuoi la: " + ketQua);
 
     }
+    public static void xoaNguyenAm(){
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Moi ban nhap chuoi: ");
+        String str = scan.nextLine();
+        String strKetQua = "";
+        for (int i = 0; i < str.length(); i++){
+            if(str.charAt(i) != 'u' && str.charAt(i) != 'e' && str.charAt(i) != 'o' && str.charAt(i) != 'a' && str.charAt(i) != 'i'){
+                strKetQua = strKetQua + str.charAt(i);
+            }
+        }
+        System.out.println("chuoi xoa nguyen am: " + strKetQua);
+    }
+    public static void soLonThuHai(){
+        int[] arrNum = {1, 2, 9, 4, 5, 6, 8};
+        int maximum = Integer.MIN_VALUE;
+        int secondMax = Integer.MIN_VALUE;
+        for (int i = 0; i < arrNum.length; i++) {
+            if (arrNum[i] > maximum) {
+                secondMax = maximum;
+                maximum = arrNum[i];
+            } else if (arrNum[i] > secondMax && arrNum[i] < maximum) {
+                secondMax = arrNum[i];
+            }
+        }
+        System.out.println("So lon thu hai la: " + secondMax);
+    }
+
     public static void main(String[] args) {
-//            tinhThue();
-//            tinhTienDien();
-            daoChuoi();
-            };
+        tinhThue();
+        tinhTienDien();
+        daoChuoi();
+        xoaNguyenAm();
+        soLonThuHai();
+    };
 
 }
